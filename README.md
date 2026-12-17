@@ -12,6 +12,4 @@ python -m venv .venv
 .venv/bin/python talk.py sample.txt --font /path/to/font.ttf --output word-cloud.png
 ```
 
-Windowsでは `.venv/bin/python` の代わりに `.venv\Scripts\python.exe` を使います。
-
 入力は、日付行のあとに「時刻・名前・発言」をタブで区切ったテキストです。期間を絞るときは `--start 2026-01-01`、`--end 2026-01-31` を指定します。複数行にまたがる発言には対応していません。
