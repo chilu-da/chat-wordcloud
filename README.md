@@ -1,18 +1,10 @@
 # チャットのワードクラウド
 
-日付行とタブ区切りの発言から名詞を集計し、ワードクラウドを画像にします。架空のサンプルを用意しました。
+チャットに何度も出てくる名詞を集め、よく出る単語ほど大きく表示したPNGを作ります。付属の `sample.txt` ですぐ試せます。
 
-## 制作状況
+## 作り方
 
-開発版。入力・期間・フォント・出力先を指定できるようにしました。
-
-## 動作環境
-
-Python 3.11。Windowsは仮想環境内の `python`、macOS/Linuxは同じく `python` で起動します。 Janome、wordcloud、利用可能な日本語フォント。
-
-## 実行方法
-
-リポジトリ直下で実行します。Windowsではコマンド内の `.venv/bin/python` を `.venv\Scripts\python.exe` に読み替えてください。
+Python 3.11と日本語を表示できるフォントが必要です。下の `/path/to/font.ttf` は手元のフォントのパスに置き換えてください。
 
 ```sh
 python -m venv .venv
@@ -20,6 +12,6 @@ python -m venv .venv
 .venv/bin/python talk.py sample.txt --font /path/to/font.ttf --output word-cloud.png
 ```
 
-## 制約と残作業
+Windowsでは `.venv/bin/python` の代わりに `.venv\Scripts\python.exe` を使います。
 
-対応するログ形式は README のサンプルと同じ形式です。改行を含む発言や別形式のログの対応が残っています。
+入力は、日付行のあとに「時刻・名前・発言」をタブで区切ったテキストです。期間を絞るときは `--start 2026-01-01`、`--end 2026-01-31` を指定します。複数行にまたがる発言には対応していません。
